@@ -1,13 +1,3 @@
-''' - Representação do tabuleiro
-    - Exibição do tabuleiro
-    - Entrada do usuário
-    - Conversão número → posição
-    - Atualizar tabuleiro (jogador)
-    - Jogada do computador
-    - Verificação de vitória
-    - Verificação de empate
-    - Loop do jogo '''
-
 board = [[1, 2, 3],
          [4, 'X', 6],
          [7, 8, 9]]
@@ -33,9 +23,13 @@ def converter_posicao(numero):
     return linha, coluna
 
 def atualizar_tabuleiro(linha, coluna):
+   while board [linha][coluna] in ['X', 'O']:
+    print("Posição ocupada, digite outra posição!")
+    novo_numero = entrada_usuario()
+    linha, coluna =  converter_posicao(novo_numero)
    
-    board[linha][coluna] = 'O'
-    
+   board[linha][coluna] = 'O'
+   
 from random import randrange
 def jogada_computador():
         numero_computador = randrange(1, 10)

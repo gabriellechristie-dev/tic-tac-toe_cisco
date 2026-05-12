@@ -16,10 +16,19 @@ O jogo permite que o usuário jogue contra o computador diretamente no terminal.
 
 ## Como executar
 
-1. Ter o Python instalado
-2. Clonar o repositório
-3. Abrir o projeto no terminal
-4. Executar o arquivo principal
+* Instale o Python (versão 3.10 ou superior)
+
+* Baixe ou clone este projeto para o seu computador
+
+* Abra a pasta do projeto
+
+* No Windows: clique com o botão direito na pasta e escolha "Abrir no Terminal"
+Ou abra o terminal e navegue até a pasta usando o comando cd
+No terminal, execute:
+
+python jogodavelha.py
+
+(ou python3 main.py, dependendo do sistema)
 
 Exemplo:
 

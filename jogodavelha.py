@@ -1,13 +1,28 @@
+from rich.console import Console
+from rich.table import Table
+from rich.panel import Panel
+
+console = Console()
+
+
+
 board = [[1, 2, 3],
          [4, 'X', 6],
          [7, 8, 9]]
 
 def mostrar_tabuleiro():
-    for i, row in enumerate(board):
-        print(' | '.join(str(x) for x in row))
-        if i < 2:
-            print('---------')
+    table = Table(show_header=False, show_lines=True)
 
+    table.add_column(justify="center")
+    table.add_column(justify="center")
+    table.add_column(justify="center")
+
+    for row in board:
+        table.add_row(*[str(x) for x in row])
+
+    console.print(table)
+
+   
 def entrada_usuario():
     numero = int(input("Digite um número de 1 a 9 para jogar: "))
     

@@ -1,6 +1,7 @@
 from rich.console import Console
 from rich.table import Table
 from rich.panel import Panel
+from rich.align import Align
 
 console = Console()
 
@@ -20,7 +21,7 @@ def mostrar_tabuleiro():
     for row in board:
         table.add_row(*[str(x) for x in row])
 
-    console.print(table)
+    console.print(Align.center(table))
 
    
 def entrada_usuario():
@@ -91,21 +92,31 @@ def loop_do_jogo():
 
        if verificar_vitoria('O'):
            mostrar_tabuleiro()
-           print("Vitória do usuário!")
+           console.print("")
+           panel = Panel("Vitória do usuário!")
+           console.print(Align.center(panel), style= "blink green")
            break
+       
        if verificar_empate(board):
            mostrar_tabuleiro()
-           print("Empate!")
+           console.print("")
+           panel = Panel("Empate!")
+           console.print(Align.center(panel), style= "blink yellow")
            break
        
        jogada_computador()
        if verificar_vitoria('X'):
            mostrar_tabuleiro()
-           print("Derrota do usuário!")
+           console.print("")
+           panel = Panel("Derrota do usuário!")
+           console.print(Align.center(panel), style= "blink red")
            break
+       
        if verificar_empate(board):
            mostrar_tabuleiro()
-           print("Empate!")
+           console.print("")
+           panel = Panel("Empate!")
+           console.print(Align.center(panel), style= "blink yellow")
            break
        
        
